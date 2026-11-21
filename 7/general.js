@@ -97,4 +97,4 @@ navBtn.addEventListener('click', switchNav);
 navRefs.forEach(a => a.addEventListener('click', pseudoSPA))
 
 setTimeout(() => changeDefaultOpacity(1), 1800);
-setTimeout(() => changeDefaultSlide(0), 1300);
+setTimeout(() => changeDefaultSlide(0), 1800);
