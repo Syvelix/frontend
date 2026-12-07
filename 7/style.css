@@ -1479,6 +1479,19 @@ div.frame
         grid-column: 1/-1;
     }
 
+    @keyframes fun_bg
+    {
+        to
+        {
+            box-shadow: inset 0 0 0.2rem 0.2rem rgba(0, 0, 0, 0.644);
+            border-width: 1.7rem;
+            border-color: black;
+            padding: 4.8rem;
+            border-radius: 0.7rem;
+            font-size:small;
+        }
+    }   
+
 }
 
 /* Настройки для экранов с шириной <= 480px */
