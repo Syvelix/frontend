@@ -1,0 +1,1597 @@
+/* Импорты */
+@font-face {
+    font-family:"Undertale";
+    src: url(../media/fonts/Undertale-Battle-Font.ttf);
+}
+/* //// */
+
+/* Склад переменных */
+:root
+{
+    --prime_color:rgb(15, 15, 15);
+    --prime_font:"Liberation Mono";
+    --prime_size:16px;
+    
+    --fun_color:rgb(126, 0, 48);
+    --play_song:0;
+
+    --default_opacity:0;
+    --max_opacity:1;
+    --default_slide:-50rem;
+
+    --header_bg_color:rgb(243, 239, 227);
+    --nav_bg_color:rgba(126, 252, 214, 0.74);
+    --body_bg_color:rgba(128, 31, 255, 0.322);
+    --footer_bg_color1:rgba(0, 18, 66, 0.445);
+    --footer_bg_color2:rgb(0, 18, 66);
+    --main_bg_color:rgb(130, 180, 255);
+    --section_bg_color1:rgb(129, 255, 171);
+    --section_bg_color2:rgb(175, 255, 129);
+
+    --nav_bg_color_m:rgba(125, 255, 238, 0.658);
+
+    --internal_hover_color:#ce00c4;
+
+    --hover_shadow_color:rgba(0, 0, 0, 0.329);
+    --default_shadow_color:rgba(0, 0, 0, 0.445);
+    --antishadow_color: rgba(255, 255, 255, 0.445);
+
+    --nav_mobile_hidden:-0.99;
+    --nav_pc_hidden: -6;
+
+    --about-display: grid;
+}
+@property --fun_grad_color1
+{
+    syntax: "<color>";
+    inherits: false;
+    initial-value: #f58989;
+}
+
+@property --fun_grad_color2
+{
+    syntax: "<color>";
+    inherits: false;
+    initial-value: #ff0000;
+}
+
+/* //// */
+
+/* Основные теги */
+*
+{
+    color:var(--prime_color);
+    font-family:var(--prime_font);
+    text-align: justify;
+    box-sizing: border-box;
+}
+
+header
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+    margin-top: -0.5rem;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+
+}
+
+header img /* Логотип */
+{
+    grid-row: 2;
+    grid-column: 2;
+    justify-self: center;
+
+    border-style: solid;
+    border-color: azure;
+    border-radius: 0.5rem;
+}
+
+ul
+{
+    list-style:square;
+}
+
+/* Меню и его настройки */
+nav
+{
+    display: flex;
+    flex-basis: auto;
+
+    position: sticky;
+    top: 3rem;
+    z-index: 10;
+    
+
+    padding: 0.5em;
+
+    border-style: solid;
+    border-color: black;
+
+    justify-content: space-evenly;
+    background-color: var(--nav_bg_color);
+
+    font-size: 1.5rem;
+
+    transition: transform 0.5s ease-in-out;
+    transform: translateY(calc(var(--nav_pc_hidden) * 100%));
+}
+
+nav *
+{
+    letter-spacing: 1rem;
+}
+
+
+label#nav_button,
+label#about_lbl,
+label#befriend_lbl
+{
+    display: block;
+
+    border-radius: 1rem;
+    border-style: solid;
+    border-color: #00a5ce;
+    padding: 0.3rem;
+    background-color: #001324;
+
+    width: 8rem;
+
+    text-align: center;
+
+    margin-bottom: 0.5rem;
+    top: 0.5rem;
+    position: sticky;
+    z-index: 10;
+
+    font-size: large;
+}
+
+label#about_lbl,
+label#befriend_lbl
+{
+    z-index: 9;
+    top:unset;
+    position: unset;
+    margin-top: 0.15rem;
+    margin-left: 0.1rem;
+}
+
+label#nav_button,
+label#about_lbl,
+label#befriend_lbl
+{
+    color:yellowgreen;
+}
+
+label#nav_button:hover,
+label#about_lbl:hover,
+label#befriend_lbl:hover
+{
+    color:var(--internal_hover_color);
+}
+
+/* //// */
+
+body
+{
+    font-size: 16px;
+    background-color: var(--body_bg_color);
+}
+
+main /* Main теперь представляет собой сетку */
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    grid-template-rows: repeat(auto-fit, minmax(100px, 2fr));
+
+    border-style: solid;
+    border-bottom: #ededed;
+    border-radius: 1.1rem;
+
+    margin-bottom: 2rem;
+    margin-top: 2rem;
+    
+    background-color: var(--main_bg_color);
+
+    overflow-wrap: anywhere;
+}
+
+section
+{
+    border-radius: 1.1rem;
+    padding: 0.1%;
+    background: linear-gradient(to bottom, var(--section_bg_color1), var(--section_bg_color2));
+}
+
+section.intro /* Раздел с кратким сообщением по теме страницы */
+{
+    grid-row: 1;
+    grid-column: 1/-1;
+
+    opacity: var(--default_opacity);
+
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    margin-inline-end: 1rem;
+    margin-inline-start: 1rem;
+
+    font-size: large;
+
+    padding: 1em;
+
+    animation: opacity_anim_main 1.5s ease 0.5s 1 normal forwards;
+}
+
+.adaptive_blocks /* Адаптивная сетка */
+{
+    display: grid;
+    margin: 0.7rem;
+
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+
+    grid-row: auto;
+    grid-column: 1/-1;
+}
+
+footer
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    border-style: solid;
+    border-radius: 0.3rem;
+    margin-left: -0.5%;
+    margin-right: -0.5%;
+
+    padding: 2%;
+    background: linear-gradient(to bottom, var(--footer_bg_color1), var(--footer_bg_color2));
+
+    text-align: center;
+}
+
+/* //// */
+
+/* Ссылки и то что с ними связано */
+a
+{
+    color: #00a5ce;
+    text-decoration: none;
+    transition: color 0.5s ease;
+}
+
+a:hover
+{
+    color: var(--internal_hover_color);
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* Класс для внешних ссылок */
+.external
+{
+    color: blue;
+}
+
+.external:hover
+{
+    color: rgb(162, 0, 255);
+    font-style: normal;
+}
+
+
+.external:active
+{
+    color: #007d9c;
+    font-style: normal;
+}
+
+.external:visited
+{
+    color: #002933;
+    font-style: normal;
+}
+/* //// */
+
+/* //// */
+
+/* Заголовки */
+h1
+{
+    color: darkblue;
+    text-align: center;
+    font-family:"Undertale";
+    font-weight: 500;
+
+    grid-column: 2;
+}
+
+h2
+{
+    text-align: center;
+    color:rgb(0, 72, 139);
+    font-family:"Undertale";
+    font-weight: 500;
+}
+
+h3
+{
+    color:rgb(0, 139, 74);
+    font-family:"Undertale";
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+h4
+{
+    color:rgb(28, 139, 0);
+    font-family:"Undertale";
+    font-weight: 500;
+}
+
+h5
+{
+    color:rgb(130, 139, 0);
+    font-family:"Undertale";
+    font-weight: 500;
+}
+
+h6
+{
+    color:rgb(139, 79, 0);
+    font-family:"Undertale";
+    font-weight: 500;
+}
+/* //// */
+
+/* Цитаты и то что с ними связано*/
+blockquote
+{
+    display: block;
+    padding: 5px;
+    border-radius: 10px;
+    background-color:#ededed;
+    text-align: center;
+}
+
+blockquote cite
+{
+    display: block;
+    text-align: right;
+}
+
+hr 
+{
+    width: 100%;
+    height: 0.2em;
+    border: none;
+    background-color: black;
+    margin: 0.5em 0;
+}
+
+/* //// */
+
+/* Классы */
+
+.mobile
+{
+    display: none;
+}
+
+.fun /* Интересный факт */
+{
+    z-index: 12;
+    text-align:center;
+    color:var(--fun_color);
+    font-size:20px;
+    opacity: var(--default_opacity);
+
+    border-style: solid;
+    border-color: rgb(151, 39, 255);
+
+    border-radius: 1.1rem;
+    background: linear-gradient(45deg, var(--fun_grad_color1) 30%, var(--fun_grad_color2));
+
+    margin: 1.1em;
+    padding: 1rem;
+
+    grid-row: auto;
+    grid-column: 1/-1;
+
+    animation: opacity_anim_main 1.5s ease 0.5s 1 normal forwards;
+    transition: --fun_grad_color1 12s ease, --fun_grad_color2 12s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+body:has(.fun img:hover) .fun > strong,
+body:has(.fun img:hover) .fun > br
+{
+    animation: zero_opacity 12s ease 0.5s 1 normal forwards;
+}
+
+body:has(.fun img:hover) .frame
+{
+    animation: evilframe 12s ease 0.5s 1 normal forwards;
+}
+
+@keyframes evilframe
+{
+    to 
+    {
+        border-color: crimson;
+        border-width: 2rem;
+        box-shadow: inset 0 0 0.5rem 0.5rem rgba(138, 0, 7, 0.603);
+    }
+}
+
+body:has(.fun img:hover) .fun
+{
+    animation: fun_bg 12s ease 0.5s 1 normal forwards;
+    --fun_grad_color1:red;
+    --fun_grad_color2:rgb(56, 40, 40);
+}
+
+#madnessbox
+{
+    z-index: 11;
+    inset: 0;
+    display: block;
+    opacity: 0;
+    position: fixed;
+
+    box-sizing: border-box;
+    
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    background-color: #140000;
+
+    pointer-events: none;
+}
+
+.fun img:hover
+{
+    position: relative;
+    z-index: 12;
+    animation: popup 1s ease-in 13s 1 normal forwards;
+}
+
+body:has(.fun img:hover) #madnessbox
+{
+    animation: madness_opacity 11s ease-in 1.5s 1 normal forwards;
+}
+
+@keyframes madness_opacity
+{
+    to
+    {
+        opacity: 1;
+    }
+}
+
+@keyframes popup
+{
+    from
+    {
+        --play_song:0;
+    }
+    to
+    {
+        --play_song:1;
+        transform:translateY(5rem);
+    }
+}
+
+@keyframes zero_opacity
+{
+    to
+    {
+        opacity: 0;
+    }
+}
+
+@keyframes fun_bg
+{
+    to
+    {
+        box-shadow: inset 0 0 0.2rem 0.2rem rgba(0, 0, 0, 0.644);
+        border-width: 2rem;
+        border-color: black;
+        padding: 4.8rem;
+        border-radius: 0.7rem;
+    }
+}
+
+/* Классы стилизации текста */
+.bold
+{
+    font-weight: bold;
+        
+    text-align: inherit;
+    font-size:inherit;
+    color:inherit;
+}
+
+.center
+{
+    display: block;
+    margin: auto;
+}
+
+.center_text
+{
+    display: block;
+    text-align: center;
+}
+
+.left_text
+{
+    display: block;
+    text-align: left;
+    margin-left: 2%;
+}
+
+/* //// */
+
+.stylebox /* Сетка для лого и названия сайта */
+{
+    display: grid;
+    grid-template-rows: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+
+    background: linear-gradient(to bottom, rgb(255, 104, 235), rgb(182, 104, 255));
+
+
+    border-radius: 0.5rem;
+    border-style: solid;
+    border-color: #002933;
+
+    grid-column: 2;
+}
+
+.stylebox img:hover
+{
+    animation: rotateFull 0.8s ease forwards;
+}
+
+.sidebar /* Фиксированный сайдбар-меню для перемещения по странице */
+{
+    position: fixed;
+    bottom: 0.5rem;
+    right: 1rem;
+
+    border-style: solid;
+    border-color: #001324;
+    z-index: 10;
+}
+
+.up /* Кнопка возврата наверх */
+{
+    position: fixed;
+    bottom: 0.5rem;
+    left: 0.7rem;
+    z-index: 10;
+
+    border-style: solid;
+    border-color: rgb(206, 0, 0);
+
+    background-color: blue;
+
+    font-size: xx-large;
+}
+
+.pretty_img /* Красивое отображение картинок */
+{
+    border-style: solid;
+    border-color: #001324;
+    border-radius: 1rem;
+
+    max-width: 100%;
+    height: auto;
+
+    background-color: #f8f8f8;
+
+    justify-self: center;
+}
+
+.pretty_img#steamicon
+{
+    justify-self: left;
+    background-color:white;
+    border-style: solid;
+    border-radius: 5rem;
+
+}
+
+.pretty_img#vscode_icon
+{
+    background-color: black;
+    padding: 1rem;
+    border-style: unset;
+}
+
+/* Универсальный макет коробки и его дочерние элементы*/
+.unibox  
+{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(auto-fill, 1fr);
+    opacity: var(--default_opacity);
+
+    background-color: magenta;
+    font-size: larger;
+
+    border-style: solid;
+    border-color: #002933;
+    border-radius: 1.1rem;
+    margin: 0.5rem;
+
+    animation: opacity_anim_main 1.5s linear 0.5s 1 normal forwards;
+}
+
+@keyframes opacity_anim_main
+{
+    from 
+    {
+        opacity: var(--default_opacity);
+    }
+    to
+    {
+        opacity: var(--max_opacity);
+    }
+}
+
+@keyframes opacity_anim_reverse
+{
+    from
+    {
+        opacity: var(--max_opacity);
+    }
+    to
+    {
+        opacity: var(--default_opacity);
+    }
+}
+
+.unibox#info
+{
+    padding: 1rem;
+    
+    background: linear-gradient(-20deg, #92ffff, #92d3ff);
+    text-align: justify;
+
+    grid-column: 1;
+}
+
+.unibox#news
+{
+    padding: 1rem;
+    
+    background: linear-gradient(45deg, #5c9ef5 35%,  #3019fc);
+    text-align: justify;
+
+    grid-column: 2;
+}
+
+.unibox#PC_stats
+{
+    padding: 1rem;
+    
+    font-size: 20px;
+    background: linear-gradient(-60deg,  #001324,  #003436 70%);
+    text-align: justify;
+
+    border-color: rgb(0, 81, 255);
+
+    grid-column: 3;
+
+    list-style: none;
+}
+
+.unibox#PC_stats h2
+{
+    color: #15ff00;
+}
+
+.unibox#PC_stats ul
+{
+    list-style: lower-greek;
+    margin-left: 0.3rem;
+}
+
+.unibox#PC_stats ul li
+{
+    color:#92f2ff;
+}
+
+.unibox#mfooter_box
+{
+    grid-column: 2;
+    
+    background-color: #ffffff;
+
+    border-style: solid;
+    border-color: red;
+    
+    padding: 1rem;
+
+    text-align: left;
+}
+
+.unibox#mfooter_box a
+{
+    font-size: large;
+    text-align: center;
+}
+
+.unibox#abtfooter_box
+{
+    grid-column: 2;
+    
+    background-color: #ffffff;
+
+    border-style: solid;
+    border-color: red;
+    
+    padding: 1rem;
+
+    text-align: left;
+}
+
+.unibox#abtfooter_box a
+{
+    font-size: large;
+    text-align: center;
+}
+
+.unibox#feedback
+{
+    background: none;
+    grid-column: 2;
+    border-style: none;
+}
+
+.unibox#feedback textarea,
+.unibox#feedback input,
+.unibox#signup input,
+.unibox#signup select,
+.unibox#signup select option,
+.unibox#news input,
+.befriend_form input
+{
+    display: inline-block;
+
+    width: 95%;
+    box-sizing: content-box;
+    resize:vertical;
+
+    border-width: 0.1em;
+    border-style: solid;
+
+    margin-left: 2%;
+    margin-bottom: 2%;
+    
+    background-color:#002933;
+    border-color: #006e37;
+    color:#15ff00
+}
+
+.unibox#news input
+{
+    width: unset;
+}
+
+.unibox#feedback textarea:focus,
+.unibox#feedback input:focus,
+.unibox#signup input:focus,
+.unibox#news input:focus
+{
+    outline-color: #007d9c;
+}
+
+.unibox#feedback input[type="checkbox"]
+{
+    display: inline;
+    width: unset;
+    margin-left: 45%;
+    transform: scale(1.5);
+}
+
+.unibox#feedback button,
+.unibox#news button,
+.befriend_form button
+{
+    background-color: #002933;
+    border-color: #006e37;
+    color:#15ff00;
+
+    border-width: 0.1em;
+    border-style: solid;
+}
+
+.unibox#news form
+{
+    display: grid;
+}
+
+.unibox#news form input
+{
+    grid-column: 1;
+    grid-row: auto;
+}
+
+.unibox#news form button
+{
+    grid-column: 2;
+    grid-row: auto;
+}
+
+
+.unibox#feedback button:hover,
+.unibox#signup button:hover,
+.unibox#news button:hover,
+.befriend_form button:hover
+{
+    color: var(--internal_hover_color);
+    background-color: #050033;
+}
+
+.unibox#about
+{
+    display: var(--about-display);
+
+    padding: 1rem;
+    
+    background-color: #5c9ef5;
+    text-align: justify;
+
+    grid-row: auto;
+    grid-column: 1/-1;
+}
+
+.unibox#about img
+{
+    border-style: solid;
+    border-color: #001324;
+    border-radius: 1rem;
+}
+
+.unibox#friends
+{
+    padding: 0.5rem;
+    
+    background: radial-gradient(circle, #84bd00 ,#5ff2ff );
+    text-align: justify;
+
+    grid-column: 1/-1;
+}
+
+.unibox#friends ul
+{
+    list-style: none;
+}
+
+.unibox#friends ul li
+{
+    grid-column: 2;
+    text-align: center;
+}
+
+.unibox#friends img
+{
+    grid-column: 1;
+    margin-top: 0.1rem;
+
+    border-style: solid;
+    border-color: #001324;
+    border-radius: 1rem;
+}
+
+.unibox#group
+{
+    padding: 0.5rem;
+    
+    background-color: rgb(160, 158, 158);
+    text-align: justify;
+
+    grid-column: 1/-1;
+}
+
+.unibox#about
+{
+    display: var(--about-display);
+}
+
+.unibox#hobbies /* Особая коробка для других коробок. В будущем возможно вынесу в отдельный класс */
+{
+    display: grid;
+    padding: 0.5rem;
+    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fit, 0.05fr);
+    
+    background-color: rgb(160, 158, 158);
+    text-align: justify;
+
+    grid-column: 1/-1;
+}
+
+.unibox#hobbies #games
+{
+    padding: 0.5rem;
+
+    background: linear-gradient(45deg, rgb(15, 0, 49) 10%, rgb(0, 3, 49));
+    text-align: justify;
+
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.unibox#hobbies #games *
+{
+    color:#92f2ff;
+}
+
+.unibox#hobbies #books
+{
+    padding: 0.5rem;
+
+    background: linear-gradient(60deg, rgb(207, 180, 26), rgb(1, 190, 74)) ;
+
+    margin: 1rem;
+
+    justify-content: center;
+    
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.unibox#hobbies #mountains
+{
+    padding: 0.5rem;
+
+    margin-top: -1rem;
+
+    background: linear-gradient(45deg, rgb(79, 119, 134), rgb(80, 205, 255) 55%);
+
+    justify-content: center;
+    
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.unibox#hobbies #coding
+{
+    padding: 0.5rem;
+
+    background: linear-gradient(45deg, rgb(1, 12, 0), rgb(0, 1, 12));
+    border-color: #15ff00;
+
+    justify-content: center;
+    
+    grid-column: 2;
+    grid-row: minmax(2, 2/3);
+}
+
+.unibox#signup
+{
+    grid-column: 1/-1;
+    background: linear-gradient(to bottom, #d7e4f8, #227aff);
+}
+
+.unibox#signup input
+{
+    display: inline-block;
+}
+
+.unibox#signup label
+{
+    margin-top: 1%;
+}
+
+.unibox#signup label[for="kidney"]
+{
+    margin-left: 2%;
+    width: unset;
+    text-align: start;
+}
+
+.unibox#signup input[type="radio"]
+{
+    width: unset;
+}
+
+.unibox#signup #kidney_cons
+{
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: 0.5rem;
+}
+
+.unibox#signup #kidney_cons input[type="checkbox"]
+{
+    width: auto;
+    margin: 0;
+    transform: scale(1.3);
+}
+
+.unibox#signup div
+{
+    text-align: center;
+}
+
+.unibox#signup button
+{
+    display: block;
+    background-color: #002933;
+    border-color: #006e37;
+    color:#15ff00;
+
+
+    border-width: 0.1em;
+    border-style: solid;
+
+    margin: 0 auto;
+    margin-bottom: 2%;
+    padding: 0.5em;
+
+    border-radius: 0.5rem;
+    font-size: large;
+}
+
+.unibox.ai_perks
+{
+    display: grid;
+    grid-template-rows: 10em auto 1fr;
+
+    padding: 0.5rem;
+
+    border-color: #000c00;
+
+    justify-content: center;
+    
+    grid-column: auto;
+    grid-row: auto;
+
+    background: radial-gradient(circle at 20% 80%, rgb(0, 224, 253), rgb(0, 253, 34));
+}
+
+.unibox.ai_perks h2 
+{
+    margin: 0;
+    align-self: center;
+}
+
+.unibox.unibox.ai_perks hr
+{
+    width: 100%;
+    margin: 0;
+    margin-bottom: 0.5em;
+}
+
+.unibox#not_found
+{
+    grid-column: 1/-1;
+
+    padding: 0.5rem;
+
+    justify-content: center;
+}
+
+.unibox#not_found *
+{
+    grid-column: 1/-1;
+    color:rgb(217, 255, 0)
+}
+
+.unibox#not_found .center_text
+{
+    background-color: #001324;
+    font-size: xx-large;
+}
+
+.unitable
+{
+    display: table;
+    table-layout: fixed;
+
+    opacity: var(--default_opacity);
+
+    margin-inline: auto;
+    grid-row: auto;
+    grid-column:  1/-1;
+
+    border-color: #03bae7;
+    border-style: solid;
+    border-radius: 0.4rem;
+    background-color: #050000;
+    width: 95%;
+
+    animation: opacity_anim_main 1.5s linear 0.5s 1 normal forwards;
+}
+
+.unitable *
+{
+    text-align: center;
+}
+
+.unitable thead th
+{
+    color: white;
+    font-size: larger;
+}
+
+.unitable tbody#programming
+{
+    background-color: #001324;
+}
+
+.unitable tbody#programming *
+{
+    color: #15ff00;
+}
+
+.unitable tbody#langs
+{
+    background-color: rgb(19, 0, 44);
+}
+
+.unitable tbody#langs *
+{
+    color:rgb(0, 214, 178);
+}
+
+.unitable tbody#other
+{
+    background-color:#14000c ;
+}
+
+.unitable tbody#other *
+{
+    color: #7afa7a;
+}
+
+.unitable tbody#friends
+{
+    background-color: rgb(12, 0, 20);
+}
+
+.unitable tbody#friends *
+{
+    color: #5ff2ff;
+}
+
+.unitable tbody#friends #golden
+{
+    color: gold !important;
+}
+
+.unitable#lessons_schedule
+{
+    width: 90%;
+}
+
+.unitable tbody#week1
+{
+    background-color: rgb(19, 0, 44);
+}
+
+.unitable tbody#week1 *
+{
+    color: rgb(0, 214, 178);
+}
+
+.unitable tbody#week1 .bloody
+{
+    color: rgb(129, 0, 0);
+}
+
+.unitable tbody#week2
+{
+    background-color: rgb(0, 35, 44);
+}
+
+.unitable tbody#week2 *
+{
+    color: rgb(0, 214, 132);
+}
+
+.unitable#hobbies_table
+{
+    border-collapse: separate;
+    border-spacing: 5px 5px;
+}
+
+.unitable tbody#hobbies_body
+{
+    background-color: #001324;
+}
+
+.unitable tbody#hobbies_body *
+{
+    color:rgb(247, 30, 30);
+}
+
+.table_group
+{
+    text-align: center;
+}
+
+button#lessons_schedule_btn
+{
+    display: inline-block;
+    margin-bottom: 5px;
+
+    background:none;
+
+    font-size: larger;
+    width: minmax(5em, 10em);
+    grid-column: 2;
+
+    background-color: #7af1fa;
+    border-radius: 0.5rem;
+}
+
+button#lessons_schedule_btn:hover
+{
+    color:var(--internal_hover_color);
+}
+
+h3#feedback_lbl
+{
+    display: inline-block;
+    border-radius: 1rem;
+    border-width: 0.1rem;
+    border-style: solid;
+    border-color: #00a5ce;
+    background-color: #001324;
+    margin-bottom: 5%;
+    padding: 1.5rem;
+}
+
+h3#feedback_lbl h3:hover
+{
+    color: var(--internal_hover_color);
+}
+
+.lol
+{
+    background-image:url(../media/images/Муся.webp);
+}
+
+#h1_not_found
+{
+    color: chartreuse;
+}
+
+.unibox:not(#hobbies, #signup)
+{
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.fun,
+.unibox:not(#hobbies, #feedback)
+{
+    box-shadow: 0 0.1em 0.2em var(--default_shadow_color);
+}
+
+.fun:hover,
+.unibox:hover:not(#hobbies, #signup, #group)
+{
+   transform: translateY(-0.4em);
+}
+
+.fun:hover,
+.unibox:hover:not(#hobbies, #feedback, #group)
+{
+    box-shadow: 0 0.1em 0.25em var(--hover_shadow_color);
+}
+
+.transparent
+{
+    background-color: transparent;
+    border-style: none;
+}
+
+.transparent_all *
+{
+    background-color: transparent;
+    border-style: none;
+}
+
+.transparent_all
+{
+    background-color: transparent;
+    border-style: none;
+}
+
+div.frame
+{
+    z-index: 999;
+    display: block;
+    position: fixed;
+
+    box-sizing: border-box;
+    border-style: solid;
+    border-color: #ff0000;
+    border-width: 0.4rem;
+    
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    box-shadow: inset 0 0 0.5rem 0.5rem rgba(0, 0, 255, 0.65);
+
+    transition: box-shadow 8s ease;
+    animation: frameFrames 32s infinite;
+    pointer-events: none;
+}
+
+label#hello_lbl
+{
+    display: block;
+    position: absolute;
+    left: 85vw;
+    top: 3.5vh;
+    background: linear-gradient(60deg, pink 30%, yellow);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.849);
+}
+
+label#hello_lbl:hover
+{
+    background: linear-gradient(60deg, yellow 5%, pink);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.849);
+    color: var(--internal_hover_color);
+}
+
+aside#hello_popup
+{
+    z-index: 13;
+    position: fixed;
+    left: 48vw;
+    top: 60vh;
+    font-size: xx-large;
+    font-family: "Undertale";
+    background: linear-gradient(60deg, pink 30%, yellow);
+    border-radius: 1rem;
+    padding: 9rem;
+}
+
+@keyframes frameFrames
+{
+    0%
+    {
+        border-color: rgb(0, 255, 0);
+        box-shadow: inset 0 0 0.5rem 0.5rem rgba(0, 255, 0, 0.65);
+    }
+    50%
+    {
+        border-color: blue;
+        box-shadow: inset 0 0 0.5rem 0.5rem rgba(0, 0, 255, 0.65);
+    }
+    75%
+    {
+        border-color: red;
+        box-shadow: inset 0 0 0.5rem 0.5rem rgba(255, 0, 0, 0.65);
+    }
+    100%
+    {
+        border-color: rgb(0, 255, 0);
+        box-shadow: inset 0 0 0.5rem 0.5rem rgba(0, 255, 0, 0.65);
+    }
+}
+
+@keyframes rotateFull
+{
+    to
+    {
+        rotate: 360deg;
+    }
+}
+
+/* //// */
+
+/* //// */
+
+/* Отдельные ID */
+
+#diabolic
+{
+    color:red;
+    letter-spacing: 1.2rem;
+    text-decoration: none;
+    background-color: rgb(8, 0, 0);
+}
+
+/* //// */
+
+
+/* Настройки для экранов с шириной <= 1370px */
+@media screen and (max-width: 1370px)
+{
+    @keyframes slide_anim_main
+{
+    from
+    {
+        transform: translateX(var(--default_slide));
+        opacity: var(--default_opacity);
+    }
+    to
+    {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+    .unibox 
+    {
+        font-size: medium;
+        min-width: 0;
+        overflow-wrap: anywhere;
+
+        grid-column: 1;
+        grid-row: auto;
+
+        animation: slide_anim_main 1.5s ease 0.2s 1 normal backwards;
+    }
+
+    .unibox ol,
+    .unibox ul
+    {
+        padding-left: 1.4rem;
+    }
+
+    .unibox#group ul
+    {
+        padding-left: 1.4rem;
+    }
+
+    .unibox#info,
+    .unibox#news,
+    .unibox#PC_stats,
+
+    .unibox#about,
+    .unibox#abilities,
+
+    .unibox#hobbies .unibox#books,
+    .unibox#hobbies .unibox#games,
+    .unibox#hobbies .unibox#mountains,
+    .unibox#hobbies .unibox#coding,
+
+    .fun
+    {
+        grid-column: 1/-1;
+        grid-row: auto;
+
+        animation: slide_anim_main 1.58s ease 0.2s 1 normal backwards;
+    }
+
+    .unitable
+    {
+        width: 95%;
+    }
+
+    .unibox.ai_perks
+    {
+        grid-column: 1/-1;
+    }
+    
+    nav
+    {
+        display: grid;
+        grid-template-columns: auto;
+        grid-template-rows: auto;
+
+        width: 220px;
+
+        position: fixed;
+
+        margin-left: -0.5%;
+        margin-right: -0.5%;
+        margin-top: 0.4rem;
+        top: 3rem;
+        padding: 0.5em;
+
+        border-style: solid;
+        border-color: black;
+
+        justify-content: space-evenly;
+        background-color: var(--nav_bg_color_m);
+
+        font-size: 1rem;
+        overflow-wrap: anywhere;
+
+        transform: translateX(calc(var(--nav_mobile_hidden) * 100%));
+    }
+    nav a
+    {
+        letter-spacing: 0.5rem;
+    }
+
+    #nav_button
+    {
+        position: fixed;
+        left: 4%;
+    }
+
+    .pc
+    {
+        display: none;
+    }
+
+    .mobile
+    {
+        display: block;
+    }
+
+    .stylebox
+    {
+        grid-column: 1/-1;
+    }
+    .stylebox *
+    {
+        grid-column: 1/-1;
+    }
+
+    @keyframes fun_bg
+    {
+        to
+        {
+            box-shadow: inset 0 0 0.2rem 0.2rem rgba(0, 0, 0, 0.644);
+            border-width: 1.7rem;
+            border-color: black;
+            padding: 4.8rem;
+            border-radius: 0.7rem;
+            font-size:small;
+        }
+    }   
+
+}
+
+/* Настройки для экранов с шириной <= 480px */
+@media screen and (max-width: 480px) 
+{
+    .unibox#group ul
+    {
+        max-height: 200px;
+        overflow-y: auto;
+        scroll-snap-type: y;
+        scrollbar-color: black transparent;
+    }
+
+    .unibox#group li
+    {
+        scroll-snap-align: start;
+    }   
+
+    nav
+    {
+        width: 130px;
+    }
+
+    nav a
+    {
+        letter-spacing: normal;
+    }
+
+    #nav_button
+    {
+        left:33%;
+    }
+
+    .up
+    {
+        font-size: x-large;
+    }
+}
