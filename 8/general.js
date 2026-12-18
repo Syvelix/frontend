@@ -15,6 +15,8 @@ const logo = document.querySelector(".stylebox img");
 
 const intro = document.querySelector(".intro");
 
+const clock = document.getElementById('clock');
+
 function changeDefaultOpacity(opacity)
 {
     document.documentElement.style.setProperty('--default_opacity', opacity);
@@ -91,6 +93,20 @@ function pseudoSPA()
     console.log("pseudo");
 }
 
+async function fixDate(date) 
+{
+    strdate = `${date}`;
+    return strdate.length == 1 ? `0${strdate}` : strdate;
+}
+
+async function clockUpdate()
+{
+    const today = new Date();
+    datetime = `${await fixDate(today.getHours())}:${await fixDate(today.getMinutes())}:${await fixDate(today.getSeconds())}`;
+    clock.textContent = datetime;
+    setTimeout(clockUpdate, 1000);
+}
+
 navBtn.addEventListener('click', switchNavState);
 navBtn.addEventListener('click', switchNav);
 
@@ -98,3 +114,5 @@ navRefs.forEach(a => a.addEventListener('click', pseudoSPA))
 
 setTimeout(() => changeDefaultOpacity(1), 1800);
 setTimeout(() => changeDefaultSlide(0), 1800);
+
+clockUpdate();

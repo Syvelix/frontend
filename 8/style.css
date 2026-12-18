@@ -256,14 +256,16 @@ footer
 /* //// */
 
 /* Ссылки и то что с ними связано */
-a
+a,
+.sidebar ol li *
 {
     color: #00a5ce;
     text-decoration: none;
     transition: color 0.5s ease;
 }
 
-a:hover
+a:hover,
+.sidebar ol li *:hover
 {
     color: var(--internal_hover_color);
     font-weight: bold;
@@ -558,7 +560,7 @@ body:has(.fun img:hover) #madnessbox
     animation: rotateFull 0.8s ease forwards;
 }
 
-.sidebar /* Фиксированный сайдбар-меню для перемещения по странице */
+.sidebar /* Фиксированный сайдбар-меню*/
 {
     position: fixed;
     bottom: 0.5rem;
@@ -566,7 +568,14 @@ body:has(.fun img:hover) #madnessbox
 
     border-style: solid;
     border-color: #001324;
-    z-index: 10;
+    z-index: 13;
+
+    background: unset;
+    background-color: #00000061;
+
+    max-width: 150px;
+
+    color: rgb(0, 42, 195);
 }
 
 .up /* Кнопка возврата наверх */
@@ -726,6 +735,21 @@ body:has(.fun img:hover) #madnessbox
 {
     font-size: large;
     text-align: center;
+}
+
+.unibox#clock
+{
+    grid-column: 2;
+
+    background-color: #140000;
+    color:whitesmoke;
+    
+    padding: 0.7rem;
+
+    text-align: center;
+    font-size: larger;
+
+    border-radius: 0.15rem;
 }
 
 .unibox#abtfooter_box
@@ -928,6 +952,23 @@ body:has(.fun img:hover) #madnessbox
 
     grid-column: 2;
     grid-row: 1;
+}
+
+.unibox#hobbies #games ul
+{
+    grid-column: 1;
+}
+
+.unibox#hobbies #games img[alt="Большая иконка"]
+{
+    grid-column: 2;
+    grid-row: 3;
+    margin-right: 2rem;
+    padding: 0.3rem;
+    border-style: solid;
+    border-color: white;
+    border-radius: 0.3rem;
+    background-color: #83cfd707;
 }
 
 .unibox#hobbies #games *
@@ -1359,7 +1400,7 @@ aside#hello_popup
 {
     z-index: 13;
     position: fixed;
-    left: 48vw;
+    left: 3.5vw;
     top: 60vh;
     font-size: xx-large;
     font-family: "Undertale";
@@ -1500,7 +1541,7 @@ aside#hello_popup
         margin-left: -0.5%;
         margin-right: -0.5%;
         margin-top: 0.4rem;
-        top: 3rem;
+        top: 15rem;
         padding: 0.5em;
 
         border-style: solid;
@@ -1555,8 +1596,18 @@ aside#hello_popup
             border-radius: 0.7rem;
             font-size:small;
         }
-    }   
+    }
 
+    label#hello_lbl
+    {
+        left: 72vw;
+    }
+
+    aside#hello_popup
+    {
+        left: 5.5vw;
+        padding: 5rem;
+    }
 }
 
 /* Настройки для экранов с шириной <= 480px */
@@ -1594,4 +1645,5 @@ aside#hello_popup
     {
         font-size: x-large;
     }
+    
 }

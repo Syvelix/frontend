@@ -34,6 +34,27 @@
         </nav>
 
         <main class="adaptive_blocks">
+            <!--Список разделов-->
+            <section class="sidebar">
+                <br>
+                Скрыть/показать блоки
+                <ol>
+                    <li>
+                        <input id="b1_btn"
+                        type="button" hidden>
+                        <label for="b1_btn" >Блок 1</label>
+                    </li>
+                    <li>
+                        <input type="button" id="b2_btn" hidden>
+                        <label for="b2_btn">Блок 2</label>
+                    </li>  
+                    <li>
+                        <input id="b3_btn" type="button" hidden>
+                        <label for="b3_lbl">Блок 3</label>
+                    </li>
+                </ol>
+            </section>
+
             <section class="intro">
                 <h2>Платформа для специалистов в области ИИ</h2>
                 <span class="center_text bold">Мы предлагаем вам:</span>
@@ -58,6 +79,13 @@
                 Предоставляемые нами услуги ИИ <span id="diabolic"> не должны</span> использоваться для создания "искусства". На этом точка.
             </aside>
         </main>
+
+        <!--Подвал сайта-->
+        <footer>
+            <span class="unibox" id="clock">HH:MM:SS</span>
+        </footer>
+
         <script src="general.js"></script>
+        <script src="sps.js"></script>
     </body>
 </html>
