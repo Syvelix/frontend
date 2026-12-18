@@ -1608,6 +1608,13 @@ aside#hello_popup
         left: 5.5vw;
         padding: 5rem;
     }
+
+    .unibox#mfooter_box,
+    .unibox#feedback,
+    .unibox#clock
+    {
+        grid-column: 1/-1;
+    }
 }
 
 /* Настройки для экранов с шириной <= 480px */
@@ -1645,5 +1652,4 @@ aside#hello_popup
     {
         font-size: x-large;
     }
-    
 }
