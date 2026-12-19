@@ -1684,6 +1684,12 @@ aside#hello_popup
     {
         grid-column: 1/-1;
     }
+
+    #night_lbl
+    {
+        margin-top: -1vh;
+        margin-left: 75vw;
+    }
 }
 
 /* Настройки для экранов с шириной <= 480px */
@@ -1720,11 +1726,5 @@ aside#hello_popup
     .up
     {
         font-size: x-large;
-    }
-
-    #night_lbl
-    {
-        margin-top: -1vh;
-        margin-left: 75vw;
     }
 }
