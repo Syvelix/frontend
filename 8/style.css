@@ -25,7 +25,8 @@
     --a_color:var(--LIGHT_a_color);
     --NIGHT_a_color:#006781;
 
-    --LIGHT_stylebox_bg_color1:#ff68eb;--LIGHT_stylebox_bg_color2:#b668ff;
+    --LIGHT_stylebox_bg_color1:#ff68eb;
+    --LIGHT_stylebox_bg_color2:#b668ff;
     --stylebox_bg_color1:var(--LIGHT_stylebox_bg_color1);
     --stylebox_bg_color2:var(--LIGHT_stylebox_bg_color2);
     --NIGHT_stylebox_bg_color1:#2b1027;
@@ -63,6 +64,13 @@
     --section_bg_color2:var(--LIGHT_section_bg_color1);
     --NIGHT_section_bg_color2:#224c3c;
     --NIGHT_section_bg_color1:#436330;
+
+    --LIGHT_hello_lbl_bg_color1:pink;
+    --LIGHT_hello_lbl_bg_color2:yellow;
+    --hello_lbl_bg_color1:var(--LIGHT_hello_lbl_bg_color1);
+    --hello_lbl_bg_color2:var(--LIGHT_hello_lbl_bg_color2);
+    --NIGHT_hello_lbl_bg_color1:#4c2e33;
+    --NIGHT_hello_lbl_bg_color2:#8e8e00;
 
     --nav_bg_color_m:rgba(125, 255, 238, 0.658);
 
@@ -1440,7 +1448,7 @@ label#hello_lbl
     position: absolute;
     left: 85vw;
     top: 3.5vh;
-    background: linear-gradient(60deg, pink 30%, yellow);
+    background: linear-gradient(60deg, var(--hello_lbl_bg_color1) 30%, var(--hello_lbl_bg_color2));
     padding: 1rem;
     border-radius: 0.5rem;
     border-style: solid;
@@ -1449,7 +1457,7 @@ label#hello_lbl
 
 label#hello_lbl:hover
 {
-    background: linear-gradient(60deg, yellow 5%, pink);
+    background: linear-gradient(60deg, var(--hello_lbl_bg_color2) 5%, var(--hello_lbl_bg_color1));
     padding: 1rem;
     border-radius: 0.5rem;
     border-style: solid;
@@ -1712,5 +1720,11 @@ aside#hello_popup
     .up
     {
         font-size: x-large;
+    }
+
+    #night_lbl
+    {
+        margin-top: -1vh;
+        margin-left: 75vw;
     }
 }

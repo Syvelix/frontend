@@ -136,6 +136,9 @@ function colorMode()
         document.documentElement.style.setProperty('--footer_bg_color1', getComputedStyle(document.documentElement).getPropertyValue('--NIGHT_footer_bg_color1'));
         document.documentElement.style.setProperty('--footer_bg_color2', getComputedStyle(document.documentElement).getPropertyValue('--NIGHT_footer_bg_color2'));
 
+        document.documentElement.style.setProperty('--hello_lbl_bg_color1', getComputedStyle(document.documentElement).getPropertyValue('--NIGHT_hello_lbl_bg_color1'));
+        document.documentElement.style.setProperty('--hello_lbl_bg_color2', getComputedStyle(document.documentElement).getPropertyValue('--NIGHT_hello_lbl_bg_color2'));
+
         nightImg.src = '../media/images/nightmode.webp';
     }
     else
@@ -160,6 +163,9 @@ function colorMode()
 
         document.documentElement.style.setProperty('--footer_bg_color1', getComputedStyle(document.documentElement).getPropertyValue('--LIGHT_footer_bg_color1'));
         document.documentElement.style.setProperty('--footer_bg_color2', getComputedStyle(document.documentElement).getPropertyValue('--LIGHT_footer_bg_color2'));
+
+        document.documentElement.style.setProperty('--hello_lbl_bg_color1', getComputedStyle(document.documentElement).getPropertyValue('--LIGHT_hello_lbl_bg_color1'));
+        document.documentElement.style.setProperty('--hello_lbl_bg_color2', getComputedStyle(document.documentElement).getPropertyValue('--LIGHT_hello_lbl_bg_color2'));
 
         nightImg.src = '../media/images/lightmode.webp';
     }
