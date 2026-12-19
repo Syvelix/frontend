@@ -139,6 +139,11 @@ function colorMode()
         document.documentElement.style.setProperty('--hello_lbl_bg_color1', getComputedStyle(document.documentElement).getPropertyValue('--NIGHT_hello_lbl_bg_color1'));
         document.documentElement.style.setProperty('--hello_lbl_bg_color2', getComputedStyle(document.documentElement).getPropertyValue('--NIGHT_hello_lbl_bg_color2'));
 
+        document.documentElement.style.setProperty('--signup_bg_color1', getComputedStyle(document.documentElement).getPropertyValue('--NIGHT_signup_bg_color1'));
+        document.documentElement.style.setProperty('--signup_bg_color2', getComputedStyle(document.documentElement).getPropertyValue('--NIGHT_signup_bg_color2'));
+
+        document.documentElement.style.setProperty('--group_bg_color', getComputedStyle(document.documentElement).getPropertyValue('--NIGHT_group_bg_color'));
+
         nightImg.src = '../media/images/nightmode.webp';
         nightImg.alt = 'Дневная тема';
         nightImg.title = 'Дневная тема';
@@ -168,6 +173,11 @@ function colorMode()
 
         document.documentElement.style.setProperty('--hello_lbl_bg_color1', getComputedStyle(document.documentElement).getPropertyValue('--LIGHT_hello_lbl_bg_color1'));
         document.documentElement.style.setProperty('--hello_lbl_bg_color2', getComputedStyle(document.documentElement).getPropertyValue('--LIGHT_hello_lbl_bg_color2'));
+
+        document.documentElement.style.setProperty('--signup_bg_color1', getComputedStyle(document.documentElement).getPropertyValue('--LIGHT_signup_bg_color1'));
+        document.documentElement.style.setProperty('--signup_bg_color2', getComputedStyle(document.documentElement).getPropertyValue('--LIGHT_signup_bg_color2'));
+
+        document.documentElement.style.setProperty('--group_bg_color', getComputedStyle(document.documentElement).getPropertyValue('--LIGHT_group_bg_color'));
 
         nightImg.src = '../media/images/lightmode.webp';
         nightImg.alt = 'Ночная тема';

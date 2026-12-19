@@ -72,6 +72,17 @@
     --NIGHT_hello_lbl_bg_color1:#4c2e33;
     --NIGHT_hello_lbl_bg_color2:#8e8e00;
 
+    --LIGHT_signup_bg_color1:#d7e4f8;
+    --LIGHT_signup_bg_color2:#227aff;
+    --signup_bg_color1:var(--LIGHT_signup_bg_color1);
+    --signup_bg_color2:var(--LIGHT_signup_bg_color2);
+    --NIGHT_signup_bg_color1:#080809;
+    --NIGHT_signup_bg_color2:#081935;
+
+    --LIGHT_group_bg_color:#a09e9e;
+    --group_bg_color:var(--LIGHT_group_bg_color);
+    --NIGHT_group_bg_color:#292929;
+
     --nav_bg_color_m:rgba(125, 255, 238, 0.658);
 
     --internal_hover_color:#ce00c4;
@@ -988,7 +999,7 @@ body:has(.fun img:hover) #madnessbox
 {
     padding: 0.5rem;
     
-    background-color: rgb(160, 158, 158);
+    background-color: var(--group_bg_color);
     text-align: justify;
 
     grid-column: 1/-1;
@@ -1089,7 +1100,7 @@ body:has(.fun img:hover) #madnessbox
 .unibox#signup
 {
     grid-column: 1/-1;
-    background: linear-gradient(to bottom, #d7e4f8, #227aff);
+    background: linear-gradient(to bottom, var(--signup_bg_color1), var(--signup_bg_color2));
 }
 
 .unibox#signup input
