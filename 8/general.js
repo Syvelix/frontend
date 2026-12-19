@@ -141,6 +141,7 @@ function colorMode()
 
         nightImg.src = '../media/images/nightmode.webp';
         nightImg.alt = 'Дневная тема';
+        nightImg.title = 'Дневная тема';
     }
     else
     {
@@ -170,6 +171,7 @@ function colorMode()
 
         nightImg.src = '../media/images/lightmode.webp';
         nightImg.alt = 'Ночная тема';
+        nightImg.title = 'Ночная тема';
     }
 }
 
