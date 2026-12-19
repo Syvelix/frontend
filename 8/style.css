@@ -8,7 +8,9 @@
 /* Склад переменных */
 :root
 {
-    --prime_color:rgb(15, 15, 15);
+    --LIGHT_prime_color:rgb(15, 15, 15);
+    --prime_color:var(--LIGHT_prime_color);
+    --NIGHT_prime_color:rgb(240, 240, 240);
     --prime_font:"Liberation Mono";
     --prime_size:16px;
     
@@ -19,14 +21,48 @@
     --max_opacity:1;
     --default_slide:-50rem;
 
-    --header_bg_color:rgb(243, 239, 227);
+    --LIGHT_a_color:#00a5ce;
+    --a_color:var(--LIGHT_a_color);
+    --NIGHT_a_color:#006781;
+
+    --LIGHT_stylebox_bg_color1:#ff68eb;--LIGHT_stylebox_bg_color2:#b668ff;
+    --stylebox_bg_color1:var(--LIGHT_stylebox_bg_color1);
+    --stylebox_bg_color2:var(--LIGHT_stylebox_bg_color2);
+    --NIGHT_stylebox_bg_color1:#2b1027;
+    --NIGHT_stylebox_bg_color2:#00024b;
+
     --nav_bg_color:rgba(126, 252, 214, 0.74);
-    --body_bg_color:rgba(128, 31, 255, 0.322);
-    --footer_bg_color1:rgba(0, 18, 66, 0.445);
-    --footer_bg_color2:rgb(0, 18, 66);
-    --main_bg_color:rgb(130, 180, 255);
-    --section_bg_color1:rgb(129, 255, 171);
-    --section_bg_color2:rgb(175, 255, 129);
+
+    --LIGHT_h1_color:darkblue;
+    --h1_color:var(--LIGHT_h1_color);
+    --NIGHT_h1_color:#0000ff;
+
+    --LIGHT_body_bg_color:#801fff52;
+    --body_bg_color:var(--LIGHT_body_bg_color);
+    --NIGHT_body_bg_color:#14002e;
+
+    --LIGHT_footer_bg_color1:#00124271;
+    --LIGHT_footer_bg_color2:#001242;
+    --footer_bg_color1:var(--LIGHT_footer_bg_color1);
+    --footer_bg_color2:var(--LIGHT_footer_bg_color2);
+    --NIGHT_footer_bg_color1:#0032bb71;
+    --NIGHT_footer_bg_color2:#002da8;
+    
+
+    --LIGHT_main_bg_color:#82b4ff;
+    --main_bg_color:var(--LIGHT_main_bg_color);
+    --NIGHT_main_bg_color:#182230;
+
+    --LIGHT_blockquote_bg_color:#ededed;
+    --blockquote_bg_color:var(--LIGHT_blockquote_bg_color);
+    --NIGHT_blockquote_bg_color: #294246;
+
+    --LIGHT_section_bg_color1:#81ffab;
+    --LIGHT_section_bg_color2:#afff81;
+    --section_bg_color1:var(--LIGHT_section_bg_color1);
+    --section_bg_color2:var(--LIGHT_section_bg_color1);
+    --NIGHT_section_bg_color2:#224c3c;
+    --NIGHT_section_bg_color1:#436330;
 
     --nav_bg_color_m:rgba(125, 255, 238, 0.658);
 
@@ -259,7 +295,7 @@ footer
 a,
 .sidebar ol li *
 {
-    color: #00a5ce;
+    color: var(--a_color);
     text-decoration: none;
     transition: color 0.5s ease;
 }
@@ -303,7 +339,7 @@ a:hover,
 /* Заголовки */
 h1
 {
-    color: darkblue;
+    color: var(--h1_color);
     text-align: center;
     font-family:"Undertale";
     font-weight: 500;
@@ -355,7 +391,7 @@ blockquote
     display: block;
     padding: 5px;
     border-radius: 10px;
-    background-color:#ededed;
+    background-color:var(--blockquote_bg_color);
     text-align: center;
 }
 
@@ -545,8 +581,7 @@ body:has(.fun img:hover) #madnessbox
     grid-template-rows: repeat(2, 1fr);
     grid-template-columns: repeat(3, 1fr);
 
-    background: linear-gradient(to bottom, rgb(255, 104, 235), rgb(182, 104, 255));
-
+    background: linear-gradient(to bottom, var(--stylebox_bg_color1), var(--stylebox_bg_color2));
 
     border-radius: 0.5rem;
     border-style: solid;
@@ -558,6 +593,14 @@ body:has(.fun img:hover) #madnessbox
 .stylebox img:hover
 {
     animation: rotateFull 0.8s ease forwards;
+}
+
+#night_lbl
+{
+    position: absolute;
+    margin-left: 85vw;
+    border-style: none;
+    margin-top: -0.7%;
 }
 
 .sidebar /* Фиксированный сайдбар-меню*/
@@ -804,6 +847,23 @@ body:has(.fun img:hover) #madnessbox
     color:#15ff00
 }
 
+#feedback_form span
+{
+    display: none;
+    text-align: center;
+    width: fit-content;
+    margin: 0 auto;
+    color: cyan;
+    padding: 0.2rem;
+    background-color: #000c00;
+    border-radius: 0.15rem;
+}
+
+#feedback_form button
+{
+    margin-left: 1.1rem;
+}
+
 .unibox#news input
 {
     width: unset;
@@ -821,7 +881,8 @@ body:has(.fun img:hover) #madnessbox
 {
     display: inline;
     width: unset;
-    margin-left: 45%;
+    margin-left: 5%;
+    margin-top: 0.3rem;;
     transform: scale(1.5);
 }
 

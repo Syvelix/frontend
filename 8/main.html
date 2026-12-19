@@ -18,6 +18,7 @@
                 <h1>Мой сайт</h1>
                 <img src="../media/images/Enco.webp" alt="Logo" title="Логотип Enco">
             </div>
+
             <!--Кнопка с приветствием-->
             <input type="button" id="hello_btn" hidden>
             <label id="hello_lbl" for="hello_btn">Привет</label>
@@ -28,6 +29,10 @@
         <aside class="up">
             <a href="#top">⬆️</a>
         </aside>
+
+        <!--Свитч тёмной темы-->
+        <input type="button" id="nightmode" hidden>
+        <label id="night_lbl" for="nightmode"><img width="64" height="64" src="../media/images/lightmode.webp" alt="Тёмная тема"></label>
 
         <!--Меню навигации-->
         <label id="nav_button">Меню</label>
@@ -116,15 +121,19 @@
             <!--Форма обратной связи-->
             <form method="post" id="feedback_form" hidden>
                 <!--Ввод имени-->
-                <input type="text" required placeholder="Имя">
+                <input type="text" placeholder="Имя">
+                <span></span>
                 <!--Ввод email-->
                 <input required type="email" placeholder="Email">
                 <!--Ввод темы-->
-                <input type="text" required placeholder="Тема">
+                <input type="text" placeholder="Тема">
+                <span></span>
                 <!--Ввод сообщения-->
-                <textarea required rows="10" placeholder="Сообщение"></textarea>
+                <textarea  rows="10" placeholder="Сообщение"></textarea>
+                <span></span>
                 <!--Кнопка отправки (подтверждения)-->
-                <button type="submit">Отправить</button><input required id="checkbox" type="checkbox">
+                <button type="submit">Отправить</button>
+                <input required id="checkbox" type="checkbox">
             </form>
             </article>
             <em class="unibox" id="mfooter_box"><a href="https://steamcommunity.com/id/sigmasignal/" target="_blank" class="external">Мой Steam</a></em>
