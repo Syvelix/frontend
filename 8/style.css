@@ -949,9 +949,12 @@ body:has(.fun img:hover) #madnessbox
 }
 
 .unibox#about
-{
+{   
     display: var(--about-display);
-
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 1rem;
+    
     padding: 1rem;
     
     background-color: #5c9ef5;
@@ -961,11 +964,44 @@ body:has(.fun img:hover) #madnessbox
     grid-column: 1/-1;
 }
 
-.unibox#about img
+.unibox h2
+{
+    grid-row: 1;
+    grid-column: 1/-1;
+    text-align: center;
+}
+
+.unibox#about img.pretty_img
 {
     border-style: solid;
     border-color: #001324;
     border-radius: 1rem;
+
+    justify-self: unset;
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.unibox#about img#lft
+{
+    justify-self: end;
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 2.4em;
+}
+
+.unibox#about img#rght
+{
+    margin-top: 2.4em;
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.unibox#about span
+{
+    grid-column: 1/-1;
+    grid-row: 3;
+    text-align: center;
 }
 
 .unibox#friends
@@ -1741,5 +1777,12 @@ aside#hello_popup
     .up
     {
         font-size: x-large;
+    }
+    
+    .unibox#about img#lft,
+    .unibox#about img#rght
+    {
+       width: 64px;
+       height: 28px;
     }
 }
