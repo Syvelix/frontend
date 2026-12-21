@@ -83,6 +83,10 @@
     --group_bg_color:var(--LIGHT_group_bg_color);
     --NIGHT_group_bg_color:#292929;
 
+    --LIGHT_schedule_btn_bg_color:#7af1fa;
+    --schedule_btn_bg_color:var(--LIGHT_schedule_btn_bg_color);
+    --NIGHT_schedule_btn_bg_color:#1b4d69;
+
     --nav_bg_color_m:rgba(125, 255, 238, 0.658);
 
     --internal_hover_color:#ce00c4;
@@ -1353,7 +1357,7 @@ button#lessons_schedule_btn
     width: minmax(5em, 10em);
     grid-column: 2;
 
-    background-color: #7af1fa;
+    background-color: var(--schedule_btn_bg_color);
     border-radius: 0.5rem;
 }
 
