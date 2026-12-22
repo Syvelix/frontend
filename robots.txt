@@ -1,0 +1,19 @@
+User-agent: *
+Disallow: /1/
+Disallow: /1_another/
+Disallow: /2/
+Disallow: /3/
+Disallow: /4/
+Disallow: /5/
+Disallow: /6/
+Disallow: /7/
+Disallow: /8/group.html
+Disallow: /8/404.html
+Disallow: *py
+Disallow: /.git/
+Disallow: /.vscode/
+Disallow: .gitignore
+Disallow: /media/
+Allow: /8/
+
+Sitemap: https://178.237.176.32:9800/sitemap.xml

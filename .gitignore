@@ -1,6 +1,7 @@
 */to_convert/*
 *.svg
 test.html
+.vscode/
 
 certs/
 *.pem
